@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-Hans">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>支援 - QRTalkie</title>
+<title>Support - QRTalkie</title>
 <style>
   body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
          line-height: 1.8; color: #333; max-width: 800px; margin: 0 auto; padding: 24px 20px 64px; }
@@ -15,47 +15,21 @@
   a { color: #1a73e8; word-break: break-all; }
   hr { border: 0; border-top: 1px solid #e5e5e5; margin: 40px 0; }
   .box { background: #f7f8fa; border-radius: 8px; padding: 14px 16px; margin-top: 12px; }
+  .lang-switch { display: flex; justify-content: flex-end; gap: 8px; margin: 8px 0 0; }
+  .lang-switch button { font: inherit; font-size: 14px; padding: 6px 14px; border-radius: 999px; border: 1px solid #cbd5e1; background: #fff; color: #475569; cursor: pointer; }
+  .lang-switch button.active { background: #16213e; border-color: #16213e; color: #fff; }
+  .lang-block[hidden] { display: none; }
 </style>
 </head>
 <body>
 
-<h1>QRTalkie 支援</h1>
-<p class="meta">適用於 QRTalkie / QRTalkiePro App（iOS、Android、桌面版）</p>
-
-<h2>一、聯繫方式</h2>
-<div class="box">
-  <p><strong>開發者（服務提供方）：</strong>大連常亮數字科技有限公司（Dalian Changliang Digital Technology Co., Ltd.）</p>
-  <p><strong>支援郵箱：</strong><a href="mailto:qrtalkie@gmail.com">qrtalkie@gmail.com</a></p>
-  <p><strong>回覆時間：</strong>工作日 1–2 個工作日內回覆。</p>
+<div class="lang-switch">
+  <button type="button" data-lang="en">English</button>
+  <button type="button" data-lang="zh-Hans">简体中文</button>
 </div>
 
-<h2>二、常見問題</h2>
-
-<h3>1. 如何登入？</h3>
-<p>QRTalkie 的帳號由企業/組織管理員統一分配。請向您的管理員取得「使用者名稱、密碼、伺服器網域」，在 App 首次啟動並同意隱私政策後，於登入頁輸入即可。</p>
-
-<h3>2. 如何新增連絡人？</h3>
-<p>進入「連絡人」→ 新增連絡人 → 填寫對方的 SIP 位址（例如 <code>10010001</code>，若與您同一網域可只填使用者名稱，系統會自動補上網域）→ 儲存。</p>
-
-<h3>3. 忘記密碼怎麼辦？</h3>
-<p>請聯繫您的組織管理員，或來信 <a href="mailto:qrtalkie@gmail.com">qrtalkie@gmail.com</a>，我們會協助處理。</p>
-
-<h3>4. 如何修改登入密碼？</h3>
-<p>App 內於左側選單（或設定頁）選擇「修改密碼」。密碼修改後，App 會自動重新連線。</p>
-
-<h3>5. 收不到訊息或來電提醒？</h3>
-<p>請確認：①手機系統設定中已允許 QRTalkie 的通知權限；②App 允許在背景執行（Android 的電池/後台限制、iOS 的背景 App 重新整理）。若仍異常，請來信並附上機型與系統版本。</p>
-
-<h3>6. 如何註銷帳號？</h3>
-<p>請來信 <a href="mailto:qrtalkie@gmail.com">qrtalkie@gmail.com</a> 提出申請，我們將依《隱私政策》處理您的個人資訊。也可在 App 內「帳號設定」中申請註銷。</p>
-
-<h3>7. 隱私政策與服務條款</h3>
-<p>
-  隱私政策：<a href="/privacy-terms/privacy.html">https://cloud.qrtalkie.org/privacy-terms/privacy.html</a><br>
-  服務條款：<a href="/privacy-terms/terms.html">https://cloud.qrtalkie.org/privacy-terms/terms.html</a>
-</p>
-
-<hr>
+<!-- ================= English（默认） ================= -->
+<div class="lang-block" data-lang="en">
 
 <h1>QRTalkie Support</h1>
 <p class="meta">For the QRTalkie / QRTalkiePro app (iOS, Android, Desktop)</p>
@@ -93,5 +67,88 @@
   Terms of service: <a href="/privacy-terms/terms.html">https://cloud.qrtalkie.org/privacy-terms/terms.html</a>
 </p>
 
+</div>
+
+<!-- ================= 简体中文 ================= -->
+<div class="lang-block" data-lang="zh-Hans" hidden>
+
+<h1>QRTalkie 支持</h1>
+<p class="meta">适用于 QRTalkie / QRTalkiePro 应用（iOS、Android、桌面版）</p>
+
+<h2>一、联系方式</h2>
+<div class="box">
+  <p><strong>开发者（服务提供方）：</strong>大连常亮数字科技有限公司（Dalian Changliang Digital Technology Co., Ltd.）</p>
+  <p><strong>支持邮箱：</strong><a href="mailto:qrtalkie@gmail.com">qrtalkie@gmail.com</a></p>
+  <p><strong>回复时间：</strong>工作日 1–2 个工作日内回复。</p>
+</div>
+
+<h2>二、常见问题</h2>
+
+<h3>1. 如何登录？</h3>
+<p>QRTalkie 的账号由企业/组织管理员统一分配。请向管理员获取「用户名、密码、服务器域名」，在 App 首次启动并同意隐私政策后，于登录页输入即可。</p>
+
+<h3>2. 如何添加联系人？</h3>
+<p>进入「联系人」→ 新建联系人 → 填写对方的 SIP 地址（例如 <code>10010001</code>；若与您同一域名可只填用户名，系统会自动补上域名）→ 保存。</p>
+
+<h3>3. 忘记密码怎么办？</h3>
+<p>请联系您的组织管理员，或来信 <a href="mailto:qrtalkie@gmail.com">qrtalkie@gmail.com</a>，我们会协助处理。</p>
+
+<h3>4. 如何修改登录密码？</h3>
+<p>App 内于左侧菜单（或设置页）选择「修改密码」。密码修改后，App 会自动重新连接。</p>
+
+<h3>5. 收不到消息或来电提醒？</h3>
+<p>请确认：①手机系统设置中已允许 QRTalkie 的通知权限；②App 允许在后台运行（Android 的电池/后台限制、iOS 的后台 App 刷新）。若仍异常，请来信并附上机型与系统版本。</p>
+
+<h3>6. 如何注销账号？</h3>
+<p>请来信 <a href="mailto:qrtalkie@gmail.com">qrtalkie@gmail.com</a> 提出申请，我们将依《隐私政策》处理您的个人信息。也可在 App 内「账号设置」中申请注销。</p>
+
+<h3>7. 隐私政策与服务条款</h3>
+<p>
+  隐私政策：<a href="/privacy-terms/privacy.html">https://cloud.qrtalkie.org/privacy-terms/privacy.html</a><br>
+  服务条款：<a href="/privacy-terms/terms.html">https://cloud.qrtalkie.org/privacy-terms/terms.html</a>
+</p>
+
+</div>
+
+<script>
+(function () {
+  var KEY = 'qrtalkie-support-lang';
+  var LANGS = ['en', 'zh-Hans'];
+  var TITLES = { 'en': 'Support - QRTalkie', 'zh-Hans': '支持 - QRTalkie' };
+  function detect() {
+    var hash = (location.hash || '').replace('#', '');
+    if (LANGS.indexOf(hash) > -1) return hash;
+    if (hash === 'zh' || hash === 'zh-Hant' || hash === 'zh-TW') return 'zh-Hans';
+    try { var s = localStorage.getItem(KEY); if (s && LANGS.indexOf(s) > -1) return s; } catch (e) {}
+    return 'en';   // 默认英文
+  }
+  function apply(lang) {
+    var blocks = document.querySelectorAll('.lang-block');
+    for (var i = 0; i < blocks.length; i++) {
+      blocks[i].hidden = blocks[i].getAttribute('data-lang') !== lang;
+    }
+    var btns = document.querySelectorAll('.lang-switch button');
+    for (var j = 0; j < btns.length; j++) {
+      btns[j].className = btns[j].getAttribute('data-lang') === lang ? 'active' : '';
+    }
+    document.documentElement.lang = lang;
+    if (TITLES[lang]) document.title = TITLES[lang];
+  }
+  apply(detect());
+  var btns = document.querySelectorAll('.lang-switch button');
+  for (var k = 0; k < btns.length; k++) {
+    btns[k].addEventListener('click', function () {
+      var l = this.getAttribute('data-lang');
+      try { localStorage.setItem(KEY, l); } catch (e) {}
+      apply(l);
+    });
+  }
+  window.addEventListener('hashchange', function () {
+    var h = (location.hash || '').replace('#', '');
+    if (LANGS.indexOf(h) > -1) apply(h);
+    else if (h === 'zh' || h === 'zh-Hant' || h === 'zh-TW') apply('zh-Hans');
+  });
+})();
+</script>
 </body>
 </html>
