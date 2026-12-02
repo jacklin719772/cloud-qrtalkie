@@ -211,6 +211,7 @@ export default function ConsoleLayout({ onLogout }) {
   const platformAdminRef = useRef(null);
   const appReleasesRef = useRef(null);
   const platformDashboardRef = useRef(null);
+  const [platformDashboardMeta, setPlatformDashboardMeta] = useState({ updatedAt: null, refreshing: false, loading: true });
 
   const openCreateUserDialog = () => createUserDialogRef.current?.showModal();
   const openLoginEmailDialog = (email = '') => {
@@ -286,10 +287,27 @@ export default function ConsoleLayout({ onLogout }) {
 
   const renderPageAction = () => {
     if (currentView === 'dashboard') {
+      const meta = platformDashboardMeta;
+      const timeText = meta.updatedAt
+        ? `更新於 ${new Date(meta.updatedAt).toLocaleString('zh-CN', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).replace(/\//g, '-')}`
+        : '載入中...';
       return (
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#7b8794', fontSize: '12px' }}>
-          最后更新：{new Date().toLocaleString('zh-CN', { year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit' }).replace(/\//g, '-')}
-          <RefreshCw size={14} style={{ cursor: 'pointer', color: '#7b8794' }} onClick={() => platformDashboardRef.current?.refresh()} />
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', color: '#7b8794', fontSize: '12px' }}>
+          <span>{timeText}</span>
+          <button
+            type="button"
+            onClick={() => platformDashboardRef.current?.refresh()}
+            disabled={meta.loading || meta.refreshing}
+            style={{
+              display: 'inline-flex', alignItems: 'center', gap: '5px',
+              height: '34px', padding: '0 12px', borderRadius: '7px',
+              border: '1px solid #4b5563', background: '#1f2937', color: '#93c5fd',
+              fontSize: '12px', cursor: meta.loading || meta.refreshing ? 'wait' : 'pointer',
+              opacity: meta.loading || meta.refreshing ? 0.7 : 1,
+            }}
+          >
+            <RefreshCw size={14} />{meta.refreshing ? '更新中...' : '刷新'}
+          </button>
         </div>
       );
     }
@@ -978,7 +996,7 @@ export default function ConsoleLayout({ onLogout }) {
         </header>
 
         <div className="main-scroll">
-          {currentView === 'dashboard' && <PlatformDashboard />}
+          {currentView === 'dashboard' && <PlatformDashboard ref={platformDashboardRef} onMetaChange={setPlatformDashboardMeta} />}
           {currentView === 'backup-management' && <BackupManagement />}
           {currentView === 'system-initialization' && identity?.admin?.platformRole === 'super_admin' && (
             <SystemInitialization onLogout={onLogout} />
