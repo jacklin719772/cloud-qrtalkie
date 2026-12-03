@@ -228,7 +228,7 @@ export function registerTrialManagementRoutes(app, { requireAdmin }) {
       params.push(...idsFilter);
     }
     if (statusFilter === "active") {
-      whereClauses.push("ta.status = 'active' AND ta.expires_at > DATE_ADD(CURDATE(), INTERVAL 7 DAY)");
+      whereClauses.push("ta.status = 'active' AND ta.expires_at >= CURDATE()");
     } else if (statusFilter === "expiring") {
       whereClauses.push("ta.status = 'active' AND ta.expires_at >= CURDATE() AND ta.expires_at <= DATE_ADD(CURDATE(), INTERVAL 7 DAY)");
     } else if (statusFilter === "grace") {
