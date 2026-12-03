@@ -94,14 +94,6 @@ function normalizeStats(res) {
   };
 }
 
-function formatTime(v) {
-  if (!v) return '-';
-  const d = new Date(v);
-  if (Number.isNaN(d.getTime())) return String(v).slice(0, 16).replace('T', ' ');
-  const pad = (n) => String(n).padStart(2, '0');
-  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
-}
-
 function formatTimeShort(v) {
   if (!v) return '-';
   const d = new Date(v);
@@ -172,7 +164,7 @@ function buildChartBars(trend, valueKey) {
   return { bars, labels: bars.map(b => b.label), max };
 }
 
-const PlatformDashboard = forwardRef((props, ref) => {
+const PlatformDashboard = forwardRef(({ onMetaChange }, ref) => {
   const [health, setHealth] = useState(EMPTY_HEALTH);
   const [stats, setStats] = useState(EMPTY_STATS);
   const [error, setError] = useState('');
@@ -202,6 +194,10 @@ const PlatformDashboard = forwardRef((props, ref) => {
 
   const refresh = () => loadAll({ silent: true });
   useImperativeHandle(ref, () => ({ refresh }));
+
+  useEffect(() => {
+    if (onMetaChange) onMetaChange({ updatedAt, refreshing, loading });
+  }, [updatedAt, refreshing, loading, onMetaChange]);
 
   const handleRestartAi = async () => {
     if (!window.confirm('確定要重啟 Web AI 服務嗎？')) return;
@@ -340,19 +336,6 @@ const PlatformDashboard = forwardRef((props, ref) => {
       `}</style>
 
       <div className="pdb-page">
-        <div className="pdb-title-row">
-          <div className="pdb-title">
-            <h1>平台概覽</h1>
-            <p>Ubuntu / 核心服務 / 通訊業務</p>
-          </div>
-          <div className="pdb-time">
-            {updatedAt && <span>更新於 {formatTime(updatedAt)}</span>}
-            <button onClick={refresh} disabled={loading || refreshing} style={{ display: 'inline-flex', alignItems: 'center', gap: 4, border: '1px solid #374151', background: '#1f2937', color: '#93c5fd', padding: '6px 12px', borderRadius: 8, fontSize: 12, cursor: refreshing ? 'wait' : 'pointer' }}>
-              <RefreshCw size={13} />{refreshing ? '更新中...' : '刷新'}
-            </button>
-          </div>
-        </div>
-
         {error && (
           <div style={{ background: '#7f1d1d', border: '1px solid #b91c1c', borderRadius: '8px', padding: '8px 14px', marginBottom: '14px', fontSize: '13px', color: '#fecaca' }}>
             {error}
@@ -360,10 +343,9 @@ const PlatformDashboard = forwardRef((props, ref) => {
         )}
 
         {/* 平台健康狀態 */}
-        <div className="pdb-section">
+        <div className="pdb-section" style={{ marginTop: 0 }}>
           <div className="pdb-section-head">
             <div className="pdb-section-title">平台健康狀態</div>
-            <div className="pdb-section-note">Ubuntu / 核心服務 / 通訊業務</div>
           </div>
           <div className="pdb-grid pdb-grid-5">
             <div className="pdb-card pdb-metric">

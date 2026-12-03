@@ -211,6 +211,7 @@ export default function ConsoleLayout({ onLogout }) {
   const platformAdminRef = useRef(null);
   const appReleasesRef = useRef(null);
   const platformDashboardRef = useRef(null);
+  const [platformDashboardMeta, setPlatformDashboardMeta] = useState({ updatedAt: null, refreshing: false, loading: true });
 
   const openCreateUserDialog = () => createUserDialogRef.current?.showModal();
   const openLoginEmailDialog = (email = '') => {
@@ -286,10 +287,27 @@ export default function ConsoleLayout({ onLogout }) {
 
   const renderPageAction = () => {
     if (currentView === 'dashboard') {
+      const meta = platformDashboardMeta;
+      const timeText = meta.updatedAt
+        ? `更新於 ${new Date(meta.updatedAt).toLocaleString('zh-CN', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).replace(/\//g, '-')}`
+        : '載入中...';
       return (
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#7b8794', fontSize: '12px' }}>
-          最后更新：{new Date().toLocaleString('zh-CN', { year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit' }).replace(/\//g, '-')}
-          <RefreshCw size={14} style={{ cursor: 'pointer', color: '#7b8794' }} onClick={() => platformDashboardRef.current?.refresh()} />
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', color: '#7b8794', fontSize: '12px' }}>
+          <span>{timeText}</span>
+          <button
+            type="button"
+            onClick={() => platformDashboardRef.current?.refresh()}
+            disabled={meta.loading || meta.refreshing}
+            style={{
+              display: 'inline-flex', alignItems: 'center', gap: '5px',
+              height: '34px', padding: '0 12px', borderRadius: '7px',
+              border: '1px solid #4b5563', background: '#1f2937', color: '#93c5fd',
+              fontSize: '12px', cursor: meta.loading || meta.refreshing ? 'wait' : 'pointer',
+              opacity: meta.loading || meta.refreshing ? 0.7 : 1,
+            }}
+          >
+            <RefreshCw size={14} />{meta.refreshing ? '更新中...' : '刷新'}
+          </button>
         </div>
       );
     }
@@ -966,7 +984,7 @@ export default function ConsoleLayout({ onLogout }) {
         userType={userType}
       />
 
-      <main className={`main ${['tenant', 'offline-account', 'plans', 'plans-add', 'plan-management', 'payment-methods', 'discount-data', 'addons', 'tenant-coupon-management', 'finance-management'].includes(currentView) ? 'tenant-mode' : ''} ${currentView === 'payment-methods' ? 'payment-methods-mode' : ''} ${['discount-data', 'addons', 'plans', 'plans-add', 'plan-management', 'tenant', 'e-business-card'].includes(currentView) ? 'discount-data-mode' : ''} ${currentView === 'addons' ? 'addon-data-mode' : ''} ${currentView === 'tenant-coupon-management' ? 'tenant-coupon-mode' : ''} ${['trial-management', 'trial-ecard-generate', 'tenant-account-ecard', 'device-management', 'tenant-account-management', 'contact-books', 'ecard-styles-management', 'call-center', 'call-center-add', 'call-center-inquiries', 'access-control'].includes(currentView) ? 'device-management-mode' : ''} ${['domain', 'order-detail', 'purchase-plan', 'registrations', 'platform-admin-management', 'app-releases', 'system-initialization', 'dashboard', 'users', 'backup-management'].includes(currentView) ? 'domain-home-mode' : ''}`}>
+      <main className={`main ${['tenant', 'offline-account', 'plans', 'plans-add', 'plan-management', 'payment-methods', 'discount-data', 'addons', 'tenant-coupon-management', 'finance-management'].includes(currentView) ? 'tenant-mode' : ''} ${currentView === 'payment-methods' ? 'payment-methods-mode' : ''} ${['discount-data', 'addons', 'plans', 'plans-add', 'plan-management', 'tenant', 'e-business-card', 'analytics', 'tenant-management', 'agents-management', 'tenant-coupon-management', 'finance-management', 'reports-management'].includes(currentView) ? 'discount-data-mode' : ''} ${currentView === 'addons' ? 'addon-data-mode' : ''} ${currentView === 'tenant-coupon-management' ? 'tenant-coupon-mode' : ''} ${['trial-management', 'trial-ecard-generate', 'tenant-account-ecard', 'device-management', 'tenant-account-management', 'contact-books', 'ecard-styles-management', 'call-center', 'call-center-add', 'call-center-inquiries', 'access-control'].includes(currentView) ? 'device-management-mode' : ''} ${['domain', 'order-detail', 'purchase-plan', 'registrations', 'platform-admin-management', 'app-releases', 'system-initialization', 'dashboard', 'users', 'backup-management'].includes(currentView) ? 'domain-home-mode' : ''}`}>
         <header className="page-heading" style={{ display: ['e-business-card', 'call-center-add', 'trial-ecard-generate', 'tenant-account-ecard'].includes(currentView) || (currentView === 'ecard-styles-management' && ecardGenerationMode === 'add') ? 'none' : 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%', boxSizing: 'border-box', ...(currentView === 'plans' ? { marginTop: '-12px' } : {}), ...(['app-releases', 'platform-admin-management'].includes(currentView) ? { marginBottom: '18px' } : {}) }}>
           <h1 id="page-title">{
             currentView === 'dashboard' && identity?.admin?.accountType === 'platform' ? 'QRTalkie Cloud 平臺概覽' :
@@ -978,7 +996,7 @@ export default function ConsoleLayout({ onLogout }) {
         </header>
 
         <div className="main-scroll">
-          {currentView === 'dashboard' && <PlatformDashboard />}
+          {currentView === 'dashboard' && <PlatformDashboard ref={platformDashboardRef} onMetaChange={setPlatformDashboardMeta} />}
           {currentView === 'backup-management' && <BackupManagement />}
           {currentView === 'system-initialization' && identity?.admin?.platformRole === 'super_admin' && (
             <SystemInitialization onLogout={onLogout} />
